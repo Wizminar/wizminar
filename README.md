@@ -1,8 +1,7 @@
 <img src=".github/terminal.webp" width="100%" alt="Terminal window: Wiz in a wide hat drinking from a bottle under evening shop signs, and the word WIZ">
 
-Cybersecurity student at IIT Kanpur, building reliable GenAI over documents: RAG, agents, evaluation and LLM security.
+Cybersecurity major at IITK
 
-[mohitupawar.com](https://mohitupawar.com) · [LinkedIn](https://www.linkedin.com/in/mohitupawar) · [X](https://x.com/mohitupawar)
 
 ## Things I’ve built
 
