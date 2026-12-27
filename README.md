@@ -1,7 +1,6 @@
 <img src=".github/banner.webp" width="100%" alt="Wiz in a wide hat, drinking in the rain under neon signs.">
 
-Cybersecurity major at IIT Kanpur, part of the inaugural batch. I like web security, phishing analysis, and keeping AI agents safe from prompt injection.
-
+Cybersecurity major at IIT Kanpur
 [wizminar.com](https://wizminar.com) · [mohitupawar.com](https://mohitupawar.com) · [LinkedIn](https://www.linkedin.com/in/mohitupawar) · [YouTube](https://www.youtube.com/c/wizminar) · [X](https://x.com/wizminar)
 
 ## Things I’ve built
