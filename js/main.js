@@ -4,41 +4,10 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- intro: kick off once fonts + hero images are ready ---------- */
-  const heroImgs = [...document.querySelectorAll('.splash img')];
-  const imgReady = heroImgs.map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; }));
-  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-  const timeout = new Promise(r => setTimeout(r, 1800));   // never wait forever
-  Promise.race([Promise.all([...imgReady, fontsReady]), timeout])
-    .then(() => requestAnimationFrame(() => root.classList.add('ready')));
-
-  /* ---------- hero parallax ---------- */
-  const splash = document.querySelector('.splash');
-  const layers = [...document.querySelectorAll('.splash [data-depth]')];
-  if (splash && finePointer && !reduceMotion) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    const tick = () => {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      layers.forEach(el => {
-        const d = parseFloat(el.dataset.depth);
-        el.style.translate = `${(cx * d * 18).toFixed(2)}px ${(cy * d * 14).toFixed(2)}px`;
-      });
-      raf = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(tick) : null;
-    };
-    splash.addEventListener('pointermove', e => {
-      const r = splash.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    splash.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
-  }
-
-  /* ---------- hero bubble: click to make Wiz say something else ---------- */
+  /* ---------- speech bubble: click to make Wiz say something else ---------- */
   const bubble = document.querySelector('.bubble--hero');
   if (bubble) {
-    const lines = ["yo. i'm wiz.", 'i build stuff.', 'mostly at 3am.', 'cybersec @ iitk.', 'scroll down. go on.'];
+    const lines = ["yo. i'm wiz.", "cybersec @ IITK.", "the code's on github."];
     let i = 0;
     const text = bubble.querySelector('p');
     bubble.setAttribute('role', 'button');
@@ -49,45 +18,13 @@
       text.textContent = lines[i];
       if (reduceMotion) return;
       bubble.style.animation = 'none';
-      void bubble.offsetWidth;                     // restart the pop
-      bubble.style.animation = 'pop .45s var(--ease-pop) both';
+      void bubble.offsetWidth;                     // restart the fade
+      bubble.style.animation = 'bubbleIn .25s var(--ease-out) both';
     };
     bubble.addEventListener('click', next);
     bubble.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
     });
-  }
-
-  /* ---------- cipher card: shuffle passwords + entropy meter on hover ---------- */
-  const cipherCard = document.querySelector('.card--b');
-  const code = document.querySelector('[data-entropy]');
-  const meter = document.querySelector('.meter');
-  if (cipherCard && code && meter) {
-    const samples = ['password123', 'k#9vQ!r2&Lp', 'iitk2030', 'Tr0ub4dor&3', 'v8$Ne!q2zR@m7xW', 'wizminar'];
-    const entropy = s => {
-      let pool = 0;
-      if (/[a-z]/.test(s)) pool += 26;
-      if (/[A-Z]/.test(s)) pool += 26;
-      if (/\d/.test(s)) pool += 10;
-      if (/[^a-zA-Z0-9]/.test(s)) pool += 33;
-      return s.length * Math.log2(pool || 1);
-    };
-    const show = s => {
-      code.textContent = s;
-      const bits = entropy(s);
-      meter.style.setProperty('--strength', `${Math.min(100, (bits / 100) * 100).toFixed(0)}%`);
-    };
-    show(samples[1]);
-    let n = 1, timer = null;
-    const start = () => {
-      if (timer || reduceMotion) return;
-      timer = setInterval(() => { n = (n + 1) % samples.length; show(samples[n]); }, 900);
-    };
-    const stop = () => { clearInterval(timer); timer = null; };
-    cipherCard.addEventListener('pointerenter', start);
-    cipherCard.addEventListener('pointerleave', stop);
-    cipherCard.addEventListener('focusin', start);
-    cipherCard.addEventListener('focusout', stop);
   }
 
   /* ---------- custom cursor ---------- */
@@ -106,28 +43,6 @@
     document.addEventListener('pointerenter', () => { cursor.style.opacity = ''; });
   }
 
-  /* ---------- copy email ---------- */
-  const copyBtn = document.querySelector('[data-copy]');
-  const status = document.querySelector('.copy__status');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const value = copyBtn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(value);
-        copyBtn.textContent = 'Copied';
-        copyBtn.classList.add('is-done');
-        status.textContent = 'Email copied to your clipboard.';
-      } catch {
-        status.textContent = `Couldn't copy automatically. Select the address above instead.`;
-      }
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy email';
-        copyBtn.classList.remove('is-done');
-        status.textContent = '';
-      }, 2400);
-    });
-  }
-
   /* ---------- nav: mark the section you're reading ---------- */
   const navLinks = [...document.querySelectorAll('.nav nav a[href^="#"]')];
   // the splash (#top) has no link, so reaching it clears the highlight
@@ -144,6 +59,21 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => io.observe(s));
+  }
+
+  /* ---------- sections ease in the first time they scroll into view ---------- */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const items = [...document.querySelectorAll('main section:not(.splash) h2, .term, .stage, .origin__text > :not(h2), .frame, .socials li')]
+      .filter(el => el.getBoundingClientRect().top > innerHeight);
+    const show = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach((e, i) => {
+        show.unobserve(e.target);
+        e.target.animate([{ opacity: 0, translate: '0 22px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 900, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+        e.target.classList.remove('is-waiting');
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => { el.classList.add('is-waiting'); show.observe(el); });
   }
 
   /* ---------- year ---------- */
