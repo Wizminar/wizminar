@@ -1,28 +1,18 @@
-<h1 align="center">Hi 👋, I'm Mohit Pawar aka wizminar</h1>
-<h3 align="left">Cybersecurity major exploring privacy engineering, web security, authentication systems, and applied cryptography through hands-on projects.</h3> <br>
-<h3 aligh="left">Currently Exploring </h3> 
-  
-• Linux Fundamentals <br>
-• Web Security <br>
-• Authentication & JWTs <br>
-• Cryptography <br>
-• Privacy Engineering <br>
-<br>
-<h3 align="left">My projects </h3> <br>
+<img src=".github/terminal.webp" width="100%" alt="Terminal window: Wiz in a wide hat drinking from a bottle under evening shop signs, and the word WIZ">
 
- **[Permute](https://github.com/Wizminar/permute)** <BR> Transform files. Preserve privacy. A privacy-first file converter that runs entirely in the browser. Files never leave the user's device.
-
-**[Sentinel](https://github.com/Wizminar/Sentinel)** <BR> Audit web security. Instantly. Analyzes HTTP security headers and explains security risks in plain English.
-
-**[Cipher](https://github.com/Wizminar/Cipher)** <br>Beyond complexity. Into entropy. Visualizes password strength using entropy calculations and privacy-preserving breach checks.
-
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://www.youtube.com/c/wizminar" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg" alt="wizminar" height="30" width="40" /></a>
-</p>
-
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> </p>
+Cybersecurity major at IITK
 
 
+## Things I’ve built
 
+| Project | What it does | |
+|---|---|---|
+| **[PageVouch](https://github.com/Wizminar/pagevouch)** | Answers questions about US company filings and checks every figure against its source page. If it can’t, it says so. |  |
+| **[Upsolve](https://github.com/Wizminar/upsolve)** | A Codeforces practice coach that picks your next problem. Team project. |  |
+| **[Permute](https://github.com/Wizminar/permute)** | Converts files in your browser. Nothing is uploaded. | [Live](https://permute.mohitupawar.com) |
+| **[Sentinel](https://github.com/Wizminar/Sentinel)** | Grades a site’s HTTP security headers and explains the risks in plain English. | [Live](https://sentinel.mohitupawar.com) |
+| **[Cipher](https://github.com/Wizminar/Cipher)** | Shows how a password would really be cracked, without the password leaving your browser. | [Live](https://cipher.mohitupawar.com) |
+
+## Stack
+
+Python, SQL, JavaScript, C<br>LangGraph, LangChain, Milvus, Hugging Face, Ollama<br>FastAPI, React, Docker, pytest<br>Burp Suite, Wireshark, Linux
