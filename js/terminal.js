@@ -13,7 +13,6 @@
     sentinel: { lang: 'TypeScript', live: 'https://sentinel.mohitupawar.com/', source: GH + 'Sentinel', about: "Checks a site's HTTP security headers and explains the risk of each missing one in plain English." },
     cipher: { lang: 'JavaScript', live: 'https://cipher.mohitupawar.com', source: GH + 'Cipher', about: 'Measures password strength in bits of entropy and checks breach lists, without the password leaving the page.' },
     'cybersec-pilot': { lang: 'Notes', source: GH + 'cybersec-pilot', about: 'My notes from learning security, written in public as I go.' },
-    hunarhub: { lang: 'Hackathon', live: 'https://hunarhub1.netlify.app', about: "A marketplace for small freelance jobs in India, with UPI payments held in escrow. My team, The Matrix, built the MVP in an hour at Product Hunt '26, IITK." }
   };
   const names = Object.keys(PROJECTS);
 
